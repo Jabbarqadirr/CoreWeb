@@ -65,7 +65,7 @@ export async function POST(request: Request) {
     ["Package", data.package],
   ];
   const html = `
-    <div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.5;color:#12110e">
+    <div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.5;color:#131110">
       <h2 style="margin:0 0 16px">New enquiry from ${escape(data.name)}</h2>
       <table style="border-collapse:collapse">${rows
         .map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#777">${k}</td><td style="padding:4px 0">${escape(v)}</td></tr>`)

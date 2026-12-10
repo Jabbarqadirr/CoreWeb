@@ -4,12 +4,12 @@
    Tokens. One background, one text tone, one accent.
    ------------------------------------------------------------------ */
 @theme {
-  --color-ink: #12110e;
-  --color-paper: #eeeae2;
-  --color-acid: #d4f542;
+  --color-ink: #131110;
+  --color-paper: #f2ece3;
+  --color-acid: #ff5b22; /* tangerine; token name kept so class names stay stable */
 
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-familjen), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 

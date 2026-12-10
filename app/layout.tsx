@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Familjen_Grotesk, Hanken_Grotesk, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { business, seo, services } from "@/data/content";
 import { Cursor } from "@/components/layout/Cursor";
 import { Footer } from "@/components/layout/Footer";
@@ -11,12 +11,12 @@ import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { WhatsAppWidget } from "@/components/layout/WhatsAppWidget";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({
+const display = Familjen_Grotesk({
   subsets: ["latin"],
-  variable: "--font-bricolage",
+  variable: "--font-familjen",
   display: "swap",
 });
-const text = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const text = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 const serif = Instrument_Serif({
   subsets: ["latin"],
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#12110e",
+  themeColor: "#131110",
   colorScheme: "dark",
 };
 

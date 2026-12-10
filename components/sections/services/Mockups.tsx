@@ -89,13 +89,13 @@ export function MapMock() {
     <div aria-hidden="true" className="grid overflow-hidden rounded-xl border border-ink/15 sm:grid-cols-[1.2fr_1fr]">
       <div className="relative aspect-[4/3] bg-[#e3dfd5] sm:aspect-auto">
         <svg viewBox="0 0 400 300" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
-          <g fill="none" stroke="#12110e" strokeOpacity="0.12">
+          <g fill="none" stroke="#131110" strokeOpacity="0.12">
             <path d="M-10 80 C90 60 160 120 420 90" strokeWidth="14" />
             <path d="M120 -10 C140 100 100 200 150 320" strokeWidth="10" />
             <path d="M-10 230 C120 210 260 250 420 200" strokeWidth="8" />
             <path d="M280 -10 L300 320" strokeWidth="6" />
           </g>
-          <g fill="#12110e" fillOpacity="0.07">
+          <g fill="#131110" fillOpacity="0.07">
             <rect x="170" y="120" width="70" height="50" rx="4" />
             <rect x="20" y="120" width="70" height="70" rx="4" />
             <rect x="320" y="120" width="60" height="60" rx="4" />
@@ -103,8 +103,8 @@ export function MapMock() {
         </svg>
         <div className="absolute left-[52%] top-[44%] -translate-x-1/2 -translate-y-full">
           <svg viewBox="0 0 30 40" className="h-11 w-8 drop-shadow-md">
-            <path d="M15 39C15 39 2 23 2 14a13 13 0 0 1 26 0c0 9-13 25-13 25Z" fill="#12110e" />
-            <rect x="10" y="9" width="10" height="10" fill="#d4f542" />
+            <path d="M15 39C15 39 2 23 2 14a13 13 0 0 1 26 0c0 9-13 25-13 25Z" fill="#131110" />
+            <rect x="10" y="9" width="10" height="10" fill="#ff5b22" />
           </svg>
         </div>
       </div>
@@ -136,7 +136,7 @@ export function PostGridMock() {
     "bg-acid",
     "bg-paper/90",
     "bg-paper/90",
-    "bg-[radial-gradient(circle_at_30%_70%,#d4f542_0_22%,transparent_23%)] bg-paper/10",
+    "bg-[radial-gradient(circle_at_30%_70%,#ff5b22_0_22%,transparent_23%)] bg-paper/10",
     "bg-paper/10",
   ];
   return (

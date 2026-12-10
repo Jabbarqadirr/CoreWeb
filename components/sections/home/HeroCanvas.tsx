@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 
 const SPACING = 30;
-const INK_DOT = "rgba(238,234,226,0.16)";
-const ACID = [212, 245, 66];
+const INK_DOT = "rgba(242,236,227,0.16)";
+const ACID = [255, 91, 34];
 
 /**
  * A quiet dot field. A soft "lens" drifts slowly and leans toward the pointer;

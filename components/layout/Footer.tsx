@@ -51,7 +51,7 @@ export function Footer() {
       <div className="wrap" aria-hidden="true">
         <svg viewBox="0 0 1080 190" className="block h-auto w-full select-none">
           <text x="-6" y="172" fill="rgba(238,234,226,0.06)" style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 228, letterSpacing: "-0.05em" }}>
-            Core Web<tspan fill="rgba(212,245,66,0.6)">.</tspan>
+            Core Web<tspan fill="rgba(255,91,34,0.7)">.</tspan>
           </text>
         </svg>
       </div>

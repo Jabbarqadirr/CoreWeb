@@ -97,7 +97,7 @@ export function Principles() {
           {about.principles.items.map((p, i) => (
             <Reveal as="li" key={p.title} className="grid gap-4 border-t border-ink/15 py-10 md:grid-cols-12 md:gap-8 md:py-14">
               <svg aria-hidden="true" viewBox="0 0 100 60" className="h-12 w-auto overflow-visible md:col-span-2">
-                <text x="0" y="52" fill="none" stroke="rgba(18,17,14,0.4)" strokeWidth="1" style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 64, letterSpacing: "-0.05em" }}>
+                <text x="0" y="52" fill="none" stroke="rgba(19,17,16,0.4)" strokeWidth="1" style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 64, letterSpacing: "-0.05em" }}>
                   {pad(i + 1)}
                 </text>
               </svg>
