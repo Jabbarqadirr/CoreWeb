@@ -24,7 +24,7 @@ export function Proof() {
 
   return (
     <section aria-labelledby="proof-heading" className="section-y wrap">
-      <SectionHead id="proof-heading" index={4} label={proof.label} heading={proof.heading} />
+      <SectionHead id="proof-heading" index={5} label={proof.label} heading={proof.heading} />
 
       {stats.length > 0 && (
         <dl className="mt-16 grid grid-cols-2 border-t hairline md:grid-cols-4">

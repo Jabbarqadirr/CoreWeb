@@ -98,11 +98,13 @@ export function Navbar() {
       >
         <div
           className={cn(
-            "border-b transition-[background-color,border-color,backdrop-filter] duration-500 ease-house",
-            scrolled && !open ? "border-paper/10 bg-ink/80 backdrop-blur-md" : "border-transparent",
+            "mx-auto border transition-[max-width,margin,background-color,border-color,border-radius,box-shadow] duration-700 ease-house",
+            scrolled && !open
+              ? "mt-2.5 max-w-[min(72rem,calc(100%-1.25rem))] rounded-full border-paper/10 bg-[#1a1915]/80 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)] backdrop-blur-md"
+              : "mt-0 max-w-full rounded-none border-transparent",
           )}
         >
-          <nav aria-label="Main" className="wrap grid h-[var(--header-h)] grid-cols-[1fr_auto] items-center gap-6 lg:grid-cols-[1fr_auto_1fr]">
+          <nav aria-label="Main" className={cn("wrap grid grid-cols-[1fr_auto] items-center gap-6 transition-[height,padding] duration-700 ease-house lg:grid-cols-[1fr_auto_1fr]", scrolled && !open ? "h-14 !px-3 sm:!px-4" : "h-[var(--header-h)]")}>
             <Logo className="relative z-[2]" priority />
 
             <ul className="hidden items-center gap-1 lg:flex">

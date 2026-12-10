@@ -65,7 +65,7 @@ export function Process() {
   return (
     <section ref={section} aria-labelledby="process-heading" className="relative flex flex-col justify-center overflow-hidden py-[var(--section)] lg:min-h-[100svh] lg:py-24">
       <div className="wrap">
-        <SectionHead id="process-heading" index={2} label={workProcess.label} heading={workProcess.heading} />
+        <SectionHead id="process-heading" index={3} label={workProcess.label} heading={workProcess.heading} />
       </div>
 
       <ol

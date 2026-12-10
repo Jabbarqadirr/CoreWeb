@@ -10,7 +10,7 @@ export function PricingTeaser() {
   return (
     <section aria-labelledby="pricing-teaser" className="on-paper section-y defer-paint">
       <div className="wrap">
-        <SectionHead id="pricing-teaser" index={3} label={pricingTeaser.label} heading={pricingTeaser.heading} />
+        <SectionHead id="pricing-teaser" index={4} label={pricingTeaser.label} heading={pricingTeaser.heading} />
 
         <ul className="mt-16 grid md:mt-24 md:grid-cols-3">
           {packages.map((p, i) => (

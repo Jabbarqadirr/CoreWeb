@@ -78,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c") }}
         />
+        <div aria-hidden="true" className="grain pointer-events-none fixed inset-0 z-[66]" />
         <Loader />
         <SmoothScroll>
           <ScrollProgress />

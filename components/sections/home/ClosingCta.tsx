@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { closingCta, whatsappMessages, business } from "@/data/content";
 import { waLink } from "@/lib/whatsapp";
@@ -9,7 +10,8 @@ import { SplitText } from "@/components/ui/SplitText";
 
 export function ClosingCta() {
   return (
-    <section aria-labelledby="cta-heading" className="section-y wrap defer-paint relative">
+    <section aria-labelledby="cta-heading" className="defer-paint relative overflow-hidden pt-[var(--section)] pb-10">
+      <div className="wrap relative">
       <SectionLabel label={closingCta.label} className="mb-10" />
       <SplitText id="cta-heading" parts={closingCta.heading} breakAfter={[0]} className="display-xl max-w-[14ch]" />
 
@@ -44,6 +46,18 @@ export function ClosingCta() {
               </span>
             </Link>
           </Magnetic>
+        </div>
+      </div>
+      </div>
+      <div aria-hidden="true" data-reveal="marquee" className="pointer-events-none mt-20 flex overflow-hidden opacity-80 md:mt-28">
+        <div className="marquee-track flex w-max shrink-0" style={{ "--marquee-dur": "60s" } as CSSProperties}>
+          {[0, 1].map((n) => (
+            <svg key={n} viewBox="0 0 2600 220" className="h-[clamp(7rem,16vw,16rem)] w-auto shrink-0">
+              <text x="0" y="180" textLength="2560" lengthAdjust="spacingAndGlyphs" fill="none" stroke="rgba(238,234,226,0.13)" strokeWidth="1.5" style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 210, letterSpacing: "-0.04em" }}>
+                Let&apos;s build it properly ·{" "}
+              </text>
+            </svg>
+          ))}
         </div>
       </div>
     </section>

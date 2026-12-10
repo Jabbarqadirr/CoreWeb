@@ -107,6 +107,40 @@ export const techStrip = [
   "Custom Dashboards",
 ];
 
+/** Home: what ships with every build, whichever package. */
+export const standards = {
+  label: "Standard",
+  heading: [{ text: "Built into" }, { text: "every", accent: true }, { text: "site we ship." }] as HeadlinePart[],
+  body: "Not add-ons, not upsells. These come with the Starter package and everything above it.",
+  items: [
+    {
+      id: "speed",
+      title: "Fast on a phone, not just a laptop",
+      body: "We test on a mid-range Android over mobile data before launch. Images are compressed, scripts are trimmed, fonts load without jumping.",
+    },
+    {
+      id: "edit",
+      title: "You can edit it yourself",
+      body: "Change text, prices and photos from a simple dashboard. We record a walkthrough so you don't have to remember.",
+    },
+    {
+      id: "search",
+      title: "Set up to be found",
+      body: "Titles, descriptions, sitemap and Search Console are done on day one, not left for later.",
+    },
+    {
+      id: "whatsapp",
+      title: "One tap to WhatsApp",
+      body: "Visitors can message you from any page with the details already filled in.",
+    },
+    {
+      id: "own",
+      title: "Yours, outright",
+      body: "Domain, hosting and code in your name. If you ever move on, you take everything with you.",
+    },
+  ],
+};
+
 export const workProcess = {
   label: "Process",
   heading: "Four steps. No mystery in between.",
