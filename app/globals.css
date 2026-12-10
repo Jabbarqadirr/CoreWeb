@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Tokens. One background, one text tone, one accent.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-ink: #12110e;
+  --color-paper: #eeeae2;
+  --color-acid: #d4f542;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-house: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --breakpoint-xs: 26rem;
+  --breakpoint-3xl: 112rem;
+}
+
+@layer base {
+  :root {
+    --gutter: clamp(1.25rem, 4vw, 3.5rem);
+    --section: clamp(6rem, 14vw, 12rem);
+    --header-h: 4.5rem;
+    color-scheme: dark;
+  }
+
+  html {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-acid);
+    color: var(--color-ink);
+  }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-acid);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Layout + type utilities
+   ------------------------------------------------------------------ */
+@utility wrap {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility section-y {
+  padding-block: var(--section);
+}
+
+@utility display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 10.6vw, 11.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.038em;
+  font-weight: 600;
+}
+
+@utility display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 7.2vw, 7.5rem);
+  line-height: 0.93;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+@utility display-md {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.4vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-weight: 550;
+}
+
+@utility display-sm {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 550;
+}
+
+@utility accent-word {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+@utility meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Skip layout/paint for offscreen sections until they approach the viewport. */
+@utility defer-paint {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+@utility hairline {
+  border-color: color-mix(in oklab, currentColor 16%, transparent);
+}
+
+/* Paper section: same two tones, swapped. */
+@utility on-paper {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  color-scheme: light;
+  & :focus-visible {
+    outline-color: var(--color-ink);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Motion helpers
+   ------------------------------------------------------------------ */
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Route transition (app/template.tsx). */
+.route-curtain {
+  animation: curtain-lift 0.75s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+.route-enter {
+  animation: route-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+@keyframes curtain-lift {
+  from {
+    clip-path: inset(0 0 0% 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+@keyframes route-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+  }
+}
+
+@keyframes scroll-page {
+  to {
+    transform: translate3d(0, -48%, 0);
+  }
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Scroll reveals. RevealObserver adds .is-in once an element enters the
+   viewport; everything else is CSS. --d = delay, --intro = loader offset.
+   ------------------------------------------------------------------ */
+[data-reveal] {
+  --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-reveal="up"] {
+  opacity: 0;
+  transform: translate3d(0, var(--ry, 28px), 0);
+  transition:
+    opacity 0.8s var(--reveal-ease) var(--d, 0s),
+    transform 0.8s var(--reveal-ease) var(--d, 0s);
+}
+[data-reveal="up"].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Position-only rise: stays opaque, so it counts as painted for LCP from the first frame. */
+[data-reveal="rise"] {
+  transform: translate3d(0, var(--ry, 28px), 0);
+  transition: transform 0.9s var(--reveal-ease) var(--d, 0s);
+}
+[data-reveal="rise"].is-in {
+  transform: none;
+}
+
+/* Masked word-by-word headline. */
+.split-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.split-word {
+  display: inline-block;
+  transform: translate3d(0, 108%, 0) rotate(4deg);
+  transform-origin: bottom left;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--d, 0s) + var(--i, 0) * 0.06s);
+}
+.is-in .split-word {
+  transform: none;
+}
+
+/* Clip-path reveal for mockups. */
+[data-reveal="clip"] {
+  clip-path: inset(12% 8% 88% 8% round 10px);
+  transition: clip-path 1s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s);
+}
+[data-reveal="clip"].is-in {
+  clip-path: inset(0 0 0 0 round 10px);
+}
+
+/* Hand-drawn strokes. Paths use pathLength="1". */
+[data-reveal="draw"] path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0s);
+}
+[data-reveal="draw"].is-in path {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal="up"],
+  [data-reveal="rise"],
+  .split-word {
+    transform: none !important;
+  }
+  [data-reveal="clip"] {
+    clip-path: none !important;
+  }
+  [data-reveal="draw"] path {
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
